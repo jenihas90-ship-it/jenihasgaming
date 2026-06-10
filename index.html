@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00c853">
+    <meta name="description" content="Jenihas Gamming Hub – Crash, Stack & Win with TeleBirr, M-Pesa, CBE">
+    <link rel="manifest" href="manifest.json">
+    <title>Jenihas Gamming – Gaming Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- ═══════════════ AUTH SCREENS ═══════════════ -->
+        <div id="register-screen" class="screen active">
+            <div class="auth-wrap">
+                <div class="logo-container">
+                    <div class="logo-badge">WELCOME</div>
+                    <h1 class="game-title">Jenihas<span>Gamming</span></h1>
+                </div>
+                <form id="registerForm" class="auth-form">
+                    <label class="field-label">Username</label>
+                    <input type="text" id="regUser" class="modal-input" placeholder="Enter username" required>
+                    <label class="field-label">Phone Number</label>
+                    <input type="tel" id="regPhone" class="modal-input" placeholder="0911... or 0711..." required>
+                    <label class="field-label">Password</label>
+                    <input type="password" id="regPass" class="modal-input" placeholder="Create password" required>
+                    <button type="submit" class="btn btn-gold btn-lg"
+                        style="width:100%;margin-top:10px">REGISTER</button>
+                </form>
+                <p class="auth-switch">Already have an account? <span id="gotoLogin">Login</span></p>
+            </div>
+        </div>
+
+        <div id="login-screen" class="screen">
+            <div class="auth-wrap">
+                <div class="logo-container">
+                    <h1 class="game-title">Jenihas<span>Gamming</span></h1>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <label class="field-label">Phone Number</label>
+                    <input type="tel" id="loginPhone" class="modal-input" placeholder="Your account phone" required>
+                    <label class="field-label">Password</label>
+                    <input type="password" id="loginPass" class="modal-input" placeholder="Your password" required>
+                    <button type="submit" class="btn btn-gold btn-lg" style="width:100%;margin-top:10px">LOGIN</button>
+                </form>
+                <p class="auth-switch">New here? <span id="gotoRegister">Create Account</span></p>
+            </div>
+        </div>
+
+        <!-- ═══════════════ LOBBY ═══════════════ -->
+        <div id="lobby" class="screen">
+            <!-- Header -->
+            <header class="lobby-header">
+                <div class="brand">
+                    <span class="brand-dot">●</span>
+                    <span class="brand-name">JENIHAS</span>
+                </div>
+                <div class="header-right">
+                    <div class="wallet-display">
+                        <span id="lobbyBalance">0.00 ETB</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Compact Promo -->
+            <div class="promo-banner">
+                <div class="promo-content">
+                    <span class="promo-badge">NEW</span>
+                    <h3>WIN UP TO 10,000×</h3>
+                    <p>Play Crash and soar to high multipliers!</p>
+                </div>
+                <div class="promo-visual">🚀</div>
+            </div>
+
+            <!-- User Quick Bar -->
+            <div class="quick-user-bar">
+                <div class="qub-info">
+                    <span class="qub-avatar" id="userAvatar">J</span>
+                    <div class="qub-text">
+                        <small>Welcome back,</small>
+                        <strong id="userName">Player</strong>
+                    </div>
+                </div>
+                <div class="qub-actions">
+                    <button class="qub-btn deposit" id="openDepositBtn">Deposit</button>
+                    <button class="qub-btn logout" id="logoutBtn">✕</button>
+                </div>
+            </div>
+
+            <!-- Games Grid -->
+            <p class="section-label">CHOOSE YOUR GAME</p>
+            <div class="games-grid">
+
+                <!-- Crash Game Card -->
+                <div class="game-card" id="gotoCrash">
+                    <div class="game-card-badge">HOT 🔥</div>
+                    <canvas id="previewCanvas" class="game-preview-canvas"></canvas>
+                    <div class="game-card-info">
+                        <h2>Crash</h2>
+                        <p>Watch the multiplier fly – cash out before it crashes!</p>
+                        <span class="game-min">Min bet: 5 ETB</span>
+                    </div>
+                    <button class="btn btn-gold btn-sm">PLAY</button>
+                </div>
+
+                <!-- Stack Tower Card -->
+                <div class="game-card" id="gotoStack">
+                    <div class="game-card-badge stack-badge">CLASSIC</div>
+                    <div class="stack-preview">
+                        <div class="sp-block sp1"></div>
+                        <div class="sp-block sp2"></div>
+                        <div class="sp-block sp3"></div>
+                    </div>
+                    <div class="game-card-info">
+                        <h2>Stack Tower</h2>
+                        <p>Drop blocks perfectly and climb to the top!</p>
+                        <span class="game-min">Min bet: 5 ETB</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm">PLAY</button>
+                </div>
+
+            </div>
+
+            <!-- Crash history ticker -->
+            <div class="history-ticker">
+                <span class="ticker-label">Last Results:</span>
+                <div id="historyBadges" class="history-badges"></div>
+            </div>
+        </div>
+
+        <!-- ═══════════════ CRASH SCREEN ═══════════════ -->
+        <div id="crash-screen" class="screen">
+
+            <header class="game-header">
+                <button class="back-btn" id="crashBack">← Lobby</button>
+                <span class="game-header-title">Crash</span>
+                <span class="header-balance" id="crashBalance">0.00 ETB</span>
+            </header>
+
+            <!-- Graph Canvas -->
+            <div class="crash-graph-wrap">
+                <canvas id="crashCanvas"></canvas>
+                <div id="crashMultiplierDisplay" class="crash-mult-display">1.00×</div>
+                <div id="crashStatusLabel" class="crash-status-label">Place your bet</div>
+            </div>
+
+            <!-- Bet Controls -->
+            <div class="crash-controls">
+                <div class="bet-row">
+                    <label>Bet Amount (ETB)</label>
+                    <div class="bet-input-row">
+                        <button class="chip-btn" data-val="10">10</button>
+                        <button class="chip-btn" data-val="50">50</button>
+                        <button class="chip-btn" data-val="100">100</button>
+                        <button class="chip-btn" data-val="500">500</button>
+                    </div>
+                    <input type="number" id="crashBetInput" class="bet-input" placeholder="Enter amount" min="5"
+                        max="50000">
+                </div>
+
+                <div class="crash-action-row">
+                    <button class="btn btn-gold btn-lg" id="crashBetBtn">PLACE BET</button>
+                    <button class="btn btn-cashout btn-lg hidden" id="crashCashoutBtn">CASH OUT</button>
+                </div>
+                <p class="bet-hint" id="crashBetHint"></p>
+            </div>
+
+            <!-- Round History -->
+            <div class="round-history">
+                <span class="history-title">Recent:</span>
+                <div id="crashRoundHistory" class="round-history-list"></div>
+            </div>
+        </div>
+
+        <!-- ═══════════════ STACK SCREEN ═══════════════ -->
+        <div id="stack-screen" class="screen">
+
+            <header class="game-header">
+                <button class="back-btn" id="stackBack">← Lobby</button>
+                <span class="game-header-title">Stack Tower</span>
+                <span class="header-balance" id="stackBalance">0.00 ETB</span>
+            </header>
+
+            <!-- Bet bar before game starts -->
+            <div id="stackBetBar" class="stack-bet-bar">
+                <label>Bet Amount (ETB)</label>
+                <input type="number" id="stackBetInput" class="bet-input" placeholder="Min 5 ETB" min="5" max="50000">
+                <button class="btn btn-gold btn-lg" id="stackPlayBtn">START GAME</button>
+                <p class="bet-hint" id="stackBetHint"></p>
+            </div>
+
+            <!-- Game Container -->
+            <div id="stackGameWrap" class="hidden">
+                <div id="game-container">
+                    <canvas id="gameCanvas"></canvas>
+                    <div id="hud" class="hidden">
+                        <div class="score-board">
+                            <div class="current-score" id="currentScore">0</div>
+                            <div class="best-score">BEST: <span id="hudBestScore">0</span></div>
+                        </div>
+                        <button id="pauseBtn" class="icon-btn">⏸</button>
+                    </div>
+                    <div id="mainMenu" class="overlay hidden">
+                        <div class="logo-container">
+                            <div class="logo-badge">LIVE PLAY</div>
+                            <h1 class="game-title">Jenihas<span>Gamming</span></h1>
+                        </div>
+                        <div class="menu-buttons">
+                            <button id="playBtn" class="btn btn-gold">▶ &nbsp;PLAY NOW</button>
+                            <button id="howToPlayBtn" class="btn btn-secondary">How to Play</button>
+                        </div>
+                        <div class="high-score-display">
+                            <span class="trophy">🏆</span>
+                            High Score: <span id="menuHighScore">0</span>
+                        </div>
+                    </div>
+                    <div id="howToModal" class="overlay hidden">
+                        <div class="modal-content">
+                            <h2>How to Play</h2>
+                            <div class="brand-stripe"></div>
+                            <ul class="instructions-list">
+                                <li>Tap or click to drop the swinging block.</li>
+                                <li>Stack them as perfectly as possible!</li>
+                                <li>🏆 Perfect drops earn <strong>100 pts</strong> (×2 on combos!)</li>
+                                <li>⚡ Good drops earn <strong>50 pts</strong></li>
+                                <li>Every 10 pts = 1 ETB added to your balance</li>
+                            </ul>
+                            <button id="closeHowToBtn" class="btn btn-primary">Got it!</button>
+                        </div>
+                    </div>
+                    <div id="gameOverScreen" class="overlay hidden">
+                        <h2 class="game-over-title">GAME OVER</h2>
+                        <div class="score-card">
+                            <p>YOUR SCORE</p>
+                            <div id="finalScore" class="final-score">0</div>
+                            <p class="new-best hidden" id="newBestBadge">🏆 NEW BEST!</p>
+                            <p class="earned-etb" id="earnedEtb"></p>
+                        </div>
+                        <div class="menu-buttons">
+                            <button id="playAgainBtn" class="btn btn-gold">▶ &nbsp;PLAY AGAIN</button>
+                            <button id="homeBtn" class="btn btn-secondary">Main Menu</button>
+                        </div>
+                    </div>
+                    <div id="scorePopups"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════ DEPOSIT MODAL ═══════════════ -->
+        <div id="depositModal" class="modal-backdrop hidden">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <h3>Deposit Funds</h3>
+                    <button class="modal-close" id="closeDeposit">✕</button>
+                </div>
+                <p class="modal-sub">Min: <strong>5 ETB</strong> — Max: <strong>50,000 ETB</strong></p>
+
+                <label class="field-label">Select Payment Method</label>
+                <div class="payment-methods" id="depositMethods">
+                    <div class="pay-card" data-method="telebirr">
+                        <div class="pay-logo telebirr-logo">T</div>
+                        <div><strong>TeleBirr</strong><br><small>Ethio Telecom</small></div>
+                    </div>
+                    <div class="pay-card" data-method="mpesa">
+                        <div class="pay-logo mpesa-logo">M</div>
+                        <div><strong>M-Pesa</strong><br><small>Safaricom</small></div>
+                    </div>
+                    <div class="pay-card" data-method="cbe">
+                        <div class="pay-logo cbe-logo">C</div>
+                        <div><strong>CBE Birr</strong><br><small>Commercial Bank</small></div>
+                    </div>
+                </div>
+
+                <label class="field-label">Phone / Account Number</label>
+                <input type="tel" id="depositPhone" class="modal-input" placeholder="e.g. 0911 234 567">
+
+                <label class="field-label">Amount (ETB)</label>
+                <input type="number" id="depositAmount" class="modal-input" placeholder="5 – 50,000 ETB" min="5"
+                    max="50000">
+
+                <div class="link-method-row">
+                    <input type="checkbox" id="linkDeposit">
+                    <label for="linkDeposit">Save this payment method for faster use</label>
+                </div>
+
+                <p class="field-error hidden" id="depositError"></p>
+
+                <button class="btn btn-gold btn-lg" id="confirmDeposit" style="width:100%;margin-top:1rem">DEPOSIT
+                    NOW</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════ WITHDRAW MODAL ═══════════════ -->
+        <div id="withdrawModal" class="modal-backdrop hidden">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <h3>Withdraw Funds</h3>
+                    <button class="modal-close" id="closeWithdraw">✕</button>
+                </div>
+                <p class="modal-sub">Min: <strong>10 ETB</strong> — Max: <strong>50,000 ETB</strong></p>
+
+                <label class="field-label">Select Payment Method</label>
+                <div class="payment-methods" id="withdrawMethods">
+                    <div class="pay-card" data-method="telebirr">
+                        <div class="pay-logo telebirr-logo">T</div>
+                        <div><strong>TeleBirr</strong><br><small>Ethio Telecom</small></div>
+                    </div>
+                    <div class="pay-card" data-method="mpesa">
+                        <div class="pay-logo mpesa-logo">M</div>
+                        <div><strong>M-Pesa</strong><br><small>Safaricom</small></div>
+                    </div>
+                    <div class="pay-card" data-method="cbe">
+                        <div class="pay-logo cbe-logo">C</div>
+                        <div><strong>CBE Birr</strong><br><small>Commercial Bank</small></div>
+                    </div>
+                </div>
+
+                <label class="field-label">Phone / Account Number</label>
+                <input type="tel" id="withdrawPhone" class="modal-input" placeholder="e.g. 0911 234 567">
+
+                <label class="field-label">Amount (ETB)</label>
+                <input type="number" id="withdrawAmount" class="modal-input" placeholder="10 – 50,000 ETB" min="10"
+                    max="50000">
+
+                <div class="link-method-row">
+                    <input type="checkbox" id="linkWithdraw">
+                    <label for="linkWithdraw">Save this payment method for faster use</label>
+                </div>
+
+                <p class="field-error hidden" id="withdrawError"></p>
+
+                <button class="btn btn-primary btn-lg" id="confirmWithdraw" style="width:100%;margin-top:1rem">WITHDRAW
+                    NOW</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════ BOTTOM NAVIGATION ═══════════════ -->
+        <nav class="bottom-nav hidden" id="mainNav">
+            <button class="nav-item active" data-screen="lobby">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-screen="games">
+                <span class="nav-icon">🎮</span>
+                <span class="nav-label">Games</span>
+            </button>
+            <button class="nav-item" id="navWallet">
+                <span class="nav-icon">💰</span>
+                <span class="nav-label">Wallet</span>
+            </button>
+            <button class="nav-item" id="navProfile">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+
+        <!-- ═══════════════ SUCCESS TOAST ═══════════════ -->
+        <div id="toast" class="toast hidden"></div>
+
+    </div><!-- /app -->
+
+    <script src="game.js"></script>
+</body>
+
+</html>
